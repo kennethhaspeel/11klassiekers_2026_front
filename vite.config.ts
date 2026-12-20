@@ -13,7 +13,7 @@ export default defineConfig({
     },
   },
    build: {
-    outDir: path.resolve(import.meta.dirname, "../backend/wwwroot"),
+    outDir: path.resolve(import.meta.dirname, "../11klassiekers_2027_back/wwwroot"),
     emptyOutDir: true,
   },
   server: {
