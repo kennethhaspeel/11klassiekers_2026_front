@@ -6,6 +6,16 @@ import { Turnstile } from "@marsidev/react-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { api } from "@/api/useAxios";
 import { RequestUrl } from "@/api/RequestUrls";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 
 const registratieSchema = z.object({
@@ -89,96 +99,196 @@ export default function RegistreerPagina() {
     );
   }
 
-  return (
-    <main>
-      <h1>Registreren</h1>
+ return (
+  <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:py-16">
+    <Card className="shadow-sm">
+      <CardHeader className="space-y-2 border-b pb-6">
+        <p className="text-sm font-medium uppercase tracking-wide text-primary">
+          11 Klassiekers
+        </p>
+        <CardTitle className="text-2xl font-bold sm:text-3xl">
+          Stel je ploeg samen
+        </CardTitle>
+        <CardDescription>
+          Vul je gegevens in om je registratie te starten.
+        </CardDescription>
+      </CardHeader>
 
-      <form onSubmit={handleSubmit(registreer)} noValidate>
-        <div>
-          <label htmlFor="voorNaam">Voornaam</label>
-          <input id="voorNaam" autoComplete="given-name" {...register("voorNaam")} />
-          {errors.voorNaam && <p role="alert">{errors.voorNaam.message}</p>}
-        </div>
+      <CardContent>
+        <form onSubmit={handleSubmit(registreer)} noValidate className="space-y-8">
+          <section className="space-y-4">
+            <h2 className="text-lg font-semibold">Jouw gegevens</h2>
 
-        <div>
-          <label htmlFor="achterNaam">Achternaam</label>
-          <input id="achterNaam" autoComplete="family-name" {...register("achterNaam")} />
-          {errors.achterNaam && <p role="alert">{errors.achterNaam.message}</p>}
-        </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="voorNaam">Voornaam</Label>
+                <Input
+                  id="voorNaam"
+                  autoComplete="given-name"
+                  aria-invalid={!!errors.voorNaam}
+                  {...register("voorNaam")}
+                />
+                {errors.voorNaam && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {errors.voorNaam.message}
+                  </p>
+                )}
+              </div>
 
-        <div>
-          <label htmlFor="email">E-mailadres</label>
-          <input id="email" type="email" autoComplete="email" {...register("email")} />
-          {errors.email && <p role="alert">{errors.email.message}</p>}
-        </div>
+              <div className="space-y-2">
+                <Label htmlFor="achterNaam">Achternaam</Label>
+                <Input
+                  id="achterNaam"
+                  autoComplete="family-name"
+                  aria-invalid={!!errors.achterNaam}
+                  {...register("achterNaam")}
+                />
+                {errors.achterNaam && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {errors.achterNaam.message}
+                  </p>
+                )}
+              </div>
+            </div>
 
-        <div>
-          <label htmlFor="ploegNaam">Ploegnaam</label>
-          <input id="ploegNaam" {...register("ploegNaam")} />
-          {errors.ploegNaam && <p role="alert">{errors.ploegNaam.message}</p>}
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">E-mailadres</Label>
+              <Input
+                id="email"
+                type="email"
+                autoComplete="email"
+                aria-invalid={!!errors.email}
+                {...register("email")}
+              />
+              {errors.email && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
 
-        <fieldset>
-          <legend>Schifting</legend>
+            <div className="space-y-2">
+              <Label htmlFor="ploegNaam">Ploegnaam</Label>
+              <Input
+                id="ploegNaam"
+                aria-invalid={!!errors.ploegNaam}
+                {...register("ploegNaam")}
+              />
+              {errors.ploegNaam && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.ploegNaam.message}
+                </p>
+              )}
+            </div>
+          </section>
 
-          <label htmlFor="schiftingUren">Uren</label>
-          <input
-            id="schiftingUren"
-            type="number"
-            min="0"
-            {...register("schiftingUren", { valueAsNumber: true })}
-          />
-          {errors.schiftingUren && <p role="alert">Vul geldige uren in.</p>}
+          <fieldset className="space-y-4 border-t pt-6">
+            <legend className="sr-only">Schifting</legend>
+            <div>
+              <h2 className="text-lg font-semibold">Schifting</h2>
+              <p className="text-sm text-muted-foreground">
+                Vul je voorspelling in uren, minuten en seconden in.
+              </p>
+            </div>
 
-          <label htmlFor="schiftingMinuten">Minuten</label>
-          <input
-            id="schiftingMinuten"
-            type="number"
-            min="0"
-            max="59"
-            {...register("schiftingMinuten", { valueAsNumber: true })}
-          />
-          {errors.schiftingMinuten && <p role="alert">Vul minuten van 0 tot 59 in.</p>}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="space-y-2">
+                <Label htmlFor="schiftingUren">Uren</Label>
+                <Input
+                  id="schiftingUren"
+                  type="number"
+                  min="0"
+                  max="12"
+                  aria-invalid={!!errors.schiftingUren}
+                  {...register("schiftingUren", { valueAsNumber: true })}
+                />
+                {errors.schiftingUren && (
+                  <p role="alert" className="text-sm text-destructive">
+                    Vul 0 tot 12 in.
+                  </p>
+                )}
+              </div>
 
-          <label htmlFor="schiftingSeconden">Seconden</label>
-          <input
-            id="schiftingSeconden"
-            type="number"
-            min="0"
-            max="59"
-            {...register("schiftingSeconden", { valueAsNumber: true })}
-          />
-          {errors.schiftingSeconden && <p role="alert">Vul seconden van 0 tot 59 in.</p>}
-        </fieldset>
+              <div className="space-y-2">
+                <Label htmlFor="schiftingMinuten">Minuten</Label>
+                <Input
+                  id="schiftingMinuten"
+                  type="number"
+                  min="0"
+                  max="59"
+                  aria-invalid={!!errors.schiftingMinuten}
+                  {...register("schiftingMinuten", { valueAsNumber: true })}
+                />
+                {errors.schiftingMinuten && (
+                  <p role="alert" className="text-sm text-destructive">
+                    Vul 0 tot 59 in.
+                  </p>
+                )}
+              </div>
 
-        <input type="hidden" {...register("turnstileToken")} />
+              <div className="space-y-2">
+                <Label htmlFor="schiftingSeconden">Seconden</Label>
+                <Input
+                  id="schiftingSeconden"
+                  type="number"
+                  min="0"
+                  max="59"
+                  aria-invalid={!!errors.schiftingSeconden}
+                  {...register("schiftingSeconden", { valueAsNumber: true })}
+                />
+                {errors.schiftingSeconden && (
+                  <p role="alert" className="text-sm text-destructive">
+                    Vul 0 tot 59 in.
+                  </p>
+                )}
+              </div>
+            </div>
+          </fieldset>
 
-        {siteKey ? (
-          <Turnstile
-            ref={turnstileRef}
-            siteKey={siteKey}
-            onSuccess={(token) =>
-              setValue("turnstileToken", token, { shouldValidate: true })
-            }
-            onExpire={() => setValue("turnstileToken", "")}
-            onError={() => {
-              setValue("turnstileToken", "");
-              setError("turnstileToken", {
-                message: "De beveiligingscontrole is mislukt.",
-              });
-            }}
-          />
-        ) : (
-          <p role="alert">De Turnstile-sitekey is niet geconfigureerd.</p>
-        )}
+          <section className="space-y-3 border-t pt-6">
+            <h2 className="text-lg font-semibold">Beveiliging</h2>
+            <input type="hidden" {...register("turnstileToken")} />
 
-        {errors.turnstileToken && <p role="alert">{errors.turnstileToken.message}</p>}
-        {errors.root && <p role="alert">{errors.root.message}</p>}
+            {siteKey ? (
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={siteKey}
+                onSuccess={(token) =>
+                  setValue("turnstileToken", token, { shouldValidate: true })
+                }
+                onExpire={() => setValue("turnstileToken", "")}
+                onError={() => {
+                  setValue("turnstileToken", "");
+                  setError("turnstileToken", {
+                    message: "De beveiligingscontrole is mislukt.",
+                  });
+                }}
+              />
+            ) : (
+              <p role="alert" className="text-sm text-destructive">
+                De Turnstile-sitekey is niet geconfigureerd.
+              </p>
+            )}
 
-        <button type="submit" disabled={isSubmitting || !siteKey}>
-          {isSubmitting ? "Bezig..." : "Registreren"}
-        </button>
-      </form>
-    </main>
-  );
+            {errors.turnstileToken && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.turnstileToken.message}
+              </p>
+            )}
+          </section>
+
+          {errors.root && (
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
+          )}
+
+          <Button type="submit" className="w-full" disabled={isSubmitting || !siteKey}>
+            {isSubmitting ? "Bezig..." : "Registreren"}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  </main>
+);
 }
