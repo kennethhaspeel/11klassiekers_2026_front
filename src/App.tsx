@@ -6,7 +6,7 @@ import {
 } from "react-router-dom";
 
 import Layout from "./pages/Layout";
-const LazyVoorbeeld = lazy(() => import("./pages/LazyVoorbeeld"));
+const RegistratiePagina = lazy(() => import("./pages/Auth/Registreer"));
 
 const router = createBrowserRouter([
     {
@@ -17,8 +17,8 @@ const router = createBrowserRouter([
                 element: <Home />
             },
             {
-                path: "/lazy",
-                element: <LazyVoorbeeld />
+                path: "/registreer",
+                element: <RegistratiePagina />
             }
         ]
     }
